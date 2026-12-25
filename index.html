@@ -1,1 +1,108 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b2a">
+<title>RobustaIQ Uganda | Coffee Market Intelligence</title>
+<style>
+:root{--green:#14532d;--green2:#1f7a4d;--cream:#f6f7f2;--ink:#17231c;--muted:#65736a;--line:#dfe6dc;--gold:#e8b44b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(130deg,#103b29,#216c48);color:white;padding:24px 18px 28px}
+.wrap{max-width:1100px;margin:auto} .brand{font-size:clamp(27px,5vw,40px);font-weight:850;letter-spacing:-1px}.brand span{color:#f4c768}header p{margin:5px 0 0;color:#e1eee5}
+.badge{display:inline-block;margin-top:14px;background:#ffffff1e;border:1px solid #ffffff55;padding:5px 10px;border-radius:99px;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}nav a{color:white;text-decoration:none;border:1px solid #ffffff50;border-radius:9px;padding:8px 12px;font-size:14px}
+main{max-width:1100px;margin:20px auto;padding:0 14px 40px}.notice{background:#fff7df;border:1px solid #f1d68d;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:14px}
+h2{font-size:22px;margin:25px 0 12px}h3{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 3px 12px #152b1a08;min-width:0}
+.label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}.price{font-size:clamp(21px,3vw,30px);font-weight:850;margin:6px 0}.sub{font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:99px;padding:3px 8px;background:#e7f5eb;color:#17633b;font-size:12px;font-weight:700}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #cbd6ca;border-radius:9px;background:white;color:var(--ink);font:inherit}
+button{border:0;border-radius:9px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;background:var(--green);color:white}button.secondary{background:#e8eee8;color:#1c3827}button.danger{background:#fff0ed;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chartbox{height:240px;position:relative}.chartbox canvas{width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase} .tablewrap{overflow-x:auto}
+.result{background:#edf7ef;border-radius:10px;padding:12px;margin-top:12px}.result strong{font-size:22px}.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.card{padding:14px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">Robusta<span>IQ</span> Uganda</div>
+<p>Robusta coffee price monitoring & market intelligence for Uganda</p>
+<span class="badge">MUKONO • ROBUSTA • MARKET DASHBOARD</span>
+<nav><a href="#dashboard">Dashboard</a><a href="#record">Record a price</a><a href="#history">Price history</a><a href="#calculator">Factory calculator</a></nav>
+</div></header>
+<main>
+<div class="notice"><strong>Prototype notice:</strong> The starting prices below are fictional demo figures for testing the dashboard, not current market quotations. Records you add are saved only in this browser on this device. No live price feed, cloud sync, automatic alerts, or trained AI forecast is connected yet.</div>
+<section id="dashboard">
+<h2>Market snapshot</h2>
+<div class="grid">
+<div class="card"><div class="label">Latest buying price</div><div class="price" id="buyPrice">UGX 9,500</div><span class="pill" id="buyChange">Demo data</span><div class="sub">per kilogram • parchment/green coffee as entered</div></div>
+<div class="card"><div class="label">Latest selling price</div><div class="price" id="sellPrice">UGX 10,000</div><span class="pill">Demo data</span><div class="sub">per kilogram • market quote</div></div>
+<div class="card"><div class="label">Latest recorded location</div><div class="price" style="font-size:23px" id="latestLocation">Mukono</div><div class="sub" id="latestDate">Demo record</div></div>
+<div class="card"><div class="label">Records saved</div><div class="price" id="recordCount">3</div><div class="sub">in this browser only</div></div>
+</div>
+</section>
+<section class="two">
+<div class="card"><h2 style="margin-top:0">Price movement</h2><div class="sub">Buying-price records (UGX/kg). Add real quotations to build your own history.</div><div class="chartbox"><canvas id="priceChart" aria-label="Buying price chart"></canvas></div></div>
+<div class="card"><h2 style="margin-top:0">Forecasting status</h2><span class="pill" style="background:#fff2d5;color:#81520b">Not connected yet</span><p>A trustworthy forecast needs dated, verified market observations and a tested forecasting model. This prototype does not invent future prices.</p><p class="muted">Next stage: collect consistent prices from multiple sources, validate them, then evaluate a forecast against historical data.</p></div>
+</section>
+<section id="record" class="card">
+<h2 style="margin-top:0">Record a market price</h2><p class="muted">Enter a price you have verified by phone, WhatsApp, a buyer, a factory, or a published market report. Keep the source so the figure can be checked later.</p>
+<form id="priceForm">
+<div class="formgrid">
+<div><label for="date">Date</label><input id="date" type="date" required></div>
+<div><label for="location">Location / market</label><input id="location" placeholder="e.g. Mukono" required></div>
+<div><label for="type">Price type</label><select id="type"><option value="Buying">Buying price</option><option value="Selling">Selling price</option></select></div>
+<div><label for="grade">Coffee type / grade</label><input id="grade" value="Robusta" required></div>
+<div><label for="price">Price (UGX per kg)</label><input id="price" type="number" min="1" step="1" placeholder="e.g. 9500" required></div>
+<div><label for="source">Source / contact (non-sensitive note)</label><input id="source" placeholder="e.g. buyer quote, report" required></div>
+</div><div class="actions"><button type="submit">Save price record</button><button type="reset" class="secondary">Clear form</button></div>
+</form><p id="formMessage" role="status" class="muted"></p>
+</section>
+<section id="history" class="card">
+<h2 style="margin-top:0">Recorded price history</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Location</th><th>Type</th><th>Grade</th><th>UGX/kg</th><th>Source</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div>
+<div class="actions"><button id="exportBtn">Export CSV</button><button id="resetDemo" class="secondary">Restore demo records</button></div>
+</section>
+<section id="calculator" class="card">
+<h2 style="margin-top:0">Factory purchase risk calculator</h2><p class="muted">A simple scenario tool, not financial advice. Excludes transport, processing, storage, taxes, financing and quality losses.</p>
+<div class="formgrid">
+<div><label for="quantity">Quantity (kg)</label><input id="quantity" type="number" min="1" value="10000"></div>
+<div><label for="purchase">Purchase price (UGX/kg)</label><input id="purchase" type="number" min="0" value="9500"></div>
+<div><label for="sale">Expected selling price (UGX/kg)</label><input id="sale" type="number" min="0" value="10000"></div>
+<div><label for="shock">Hypothetical market change (%)</label><input id="shock" type="number" value="-5" step="0.5"></div>
+</div><div class="actions"><button id="calculate">Calculate scenario</button></div><div class="result" id="calcResult">Enter your figures and tap Calculate scenario.</div>
+</section>
+<section class="card"><h2 style="margin-top:0">Sources to investigate</h2><p>Use official or verifiable sources and record the date and market basis of every quote. These links are starting points, not live data connections.</p><ul><li><a href="https://ugandacoffee.go.ug/" target="_blank" rel="noopener">Uganda Coffee Development Authority (UCDA)</a></li><li><a href="https://www.ico.org/" target="_blank" rel="noopener">International Coffee Organization (ICO)</a></li></ul></section>
+</main><footer>RobustaIQ Uganda • Early prototype • Verify market prices before making purchase or sales decisions.</footer>
+<script>
+const demo=[
+{id:1,date:'2026-12-22',location:'Mukono',type:'Buying',grade:'Robusta',price:9200,source:'Demo record — replace with verified quote'},
+{id:2,date:'2026-12-24',location:'Mukono',type:'Buying',grade:'Robusta',price:9500,source:'Demo record — replace with verified quote'},
+{id:3,date:'2026-12-24',location:'Mukono',type:'Selling',grade:'Robusta',price:10000,source:'Demo record — replace with verified quote'}
+];
+const KEY='robustaiq_records_v1';let records;
+try{records=JSON.parse(localStorage.getItem(KEY))||demo.map(x=>({...x}));if(!Array.isArray(records))records=demo.map(x=>({...x}));}catch(e){records=demo.map(x=>({...x}));}
+const $=id=>document.getElementById(id);$('date').value=new Date().toISOString().slice(0,10);
+function money(n){return 'UGX '+Number(n).toLocaleString('en-UG')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(records));}catch(e){$('formMessage').textContent='Browser storage is unavailable; records may not persist.';}}
+function render(){
+ const buys=records.filter(r=>r.type==='Buying').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+ const sells=records.filter(r=>r.type==='Selling').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+ if(buys[0]){$('buyPrice').textContent=money(buys[0].price);$('latestLocation').textContent=buys[0].location;$('latestDate').textContent=buys[0].date;}
+ if(sells[0])$('sellPrice').textContent=money(sells[0].price);
+ $('recordCount').textContent=records.length;
+ $('buyChange').textContent=buys.length>1?((buys[0].price-buys[1].price)>=0?'+':'')+money(buys[0].price-buys[1].price)+' vs previous':'Recorded price';
+ $('historyRows').innerHTML=records.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.location)}</td><td>${esc(r.type)}</td><td>${esc(r.grade)}</td><td>${money(r.price)}</td><td>${esc(r.source)}</td><td><button class="danger" onclick="removeRecord(${Number(r.id)})" aria-label="Delete record">Delete</button></td></tr>`).join('')||'<tr><td colspan="7">No records yet.</td></tr>';
+ drawChart(buys.slice().reverse());
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+window.removeRecord=id=>{records=records.filter(r=>r.id!==id);save();render();};
+function drawChart(data){const c=$('priceChart'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(280,rect.width)*dpr;c.height=240*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);const w=c.width/dpr,h=240;x.clearRect(0,0,w,h);if(!data.length)return;const vals=data.map(r=>Number(r.price)),min=Math.min(...vals)*.97,max=Math.max(...vals)*1.03||1;const left=45,right=12,top=18,bottom=30,iw=w-left-right,ih=h-top-bottom;x.font='11px system-ui';x.strokeStyle='#e0e7df';x.fillStyle='#65736a';for(let i=0;i<4;i++){let y=top+i*ih/3;x.beginPath();x.moveTo(left,y);x.lineTo(w-right,y);x.stroke();x.fillText(Math.round(max-(max-min)*i/3).toLocaleString(),2,y+4)}x.strokeStyle='#1f7a4d';x.lineWidth=3;x.beginPath();data.forEach((r,i)=>{let px=left+(data.length===1?iw/2:i*iw/(data.length-1)),py=top+(max-Number(r.price))/(max-min||1)*ih;if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke();data.forEach((r,i)=>{let px=left+(data.length===1?iw/2:i*iw/(data.length-1)),py=top+(max-Number(r.price))/(max-min||1)*ih;x.fillStyle='#e8b44b';x.beginPath();x.arc(px,py,4,0,Math.PI*2);x.fill();if(data.length<=8)x.fillText(String(r.date).slice(5),px-15,h-9)});}
+$('priceForm').addEventListener('submit',e=>{e.preventDefault();const record={id:Date.now(),date:$('date').value,location:$('location').value.trim(),type:$('type').value,grade:$('grade').value.trim(),price:Number($('price').value),source:$('source').value.trim()};if(!record.price||record.price<1){$('formMessage').textContent='Enter a valid price greater than zero.';return;}records.push(record);save();render();$('formMessage').textContent='Price saved on this device. It is not automatically shared with other users.';e.target.reset();$('date').value=new Date().toISOString().slice(0,10);});
+$('exportBtn').addEventListener('click',()=>{const cols=['date','location','type','grade','price','source'];const csv=[cols.join(','),...records.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='robustaiq-coffee-prices.csv';a.click();URL.revokeObjectURL(a.href);});
+$('resetDemo').addEventListener('click',()=>{if(confirm('Replace your current records with the fictional demo records? Export your data first if needed.')){records=demo.map(x=>({...x}));save();render();}});
+$('calculate').addEventListener('click',()=>{const q=Number($('quantity').value),p=Number($('purchase').value),s=Number($('sale').value),shock=Number($('shock').value);if(q<=0||p<0||s<0){$('calcResult').textContent='Enter valid positive quantity and non-negative prices.';return;}const base=(s-p)*q,changed=(s*(1+shock/100)-p)*q;$('calcResult').innerHTML=`<div>Estimated margin before other costs</div><strong>${money(base)}</strong><div style="margin-top:10px">If selling price changes by ${shock}%: <strong>${money(changed)}</strong></div><div class="sub">Scenario difference: ${money(changed-base)}. This assumes the selling price changes and purchase cost stays fixed.</div>`;});
+window.addEventListener('resize',()=>render());render();$('calculate').click();
+</script>
+</body></html>
