@@ -59,7 +59,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div><label for="source">Source / contact (non-sensitive note)</label><input id="source" placeholder="e.g. buyer quote, report" required></div>
 <div><label for="sourceCategory">Source category</label><select id="sourceCategory"><option value="trader">Trader</option><option value="cooperative">Cooperative</option><option value="exporter">Exporter</option><option value="market">Market report</option><option value="other">Other</option></select></div>
 <div><label for="verification">Verification status</label><select id="verification"><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option></select></div></div><div class="actions"><button type="submit">Save price record</button><button type="reset" class="secondary">Clear form</button></div>
-</form><p id="formMessage" role="status" class="muted"></p>
+</div>
+<div class="actions">
+<button type="submit">Record Price</button>
+</div></form><p id="formMessage" role="status" class="muted"></p>
 </section>
 <section id="history" class="card">
 <h2 style="margin-top:0">Recorded price history</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Location</th><th>Type</th><th>Grade</th><th>UGX/kg</th><th>Source</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div>
